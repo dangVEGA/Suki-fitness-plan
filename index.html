@@ -1,0 +1,668 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>女性健身知识手册与半年训练方案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#0C0C0C; --ink:#f7f8ee; --muted:rgba(247,248,238,.62); --line:rgba(255,255,255,.12);
+  --card:rgba(255,255,255,.055); --accent:#d7ff3f; --accent2:#7df9ff; --soft:rgba(215,255,63,.10);
+  --warm:rgba(255,255,255,.08); --danger:#ff6b4a; --shadow:0 28px 90px rgba(0,0,0,.48);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Kanit","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  line-height:1.65;
+  background-image:
+    radial-gradient(circle at 15% 8%, rgba(215,255,63,.16), transparent 28%),
+    radial-gradient(circle at 84% 18%, rgba(125,249,255,.12), transparent 26%),
+    linear-gradient(120deg, transparent, rgba(255,255,255,.035), transparent);
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.18; z-index:-1;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:54px 54px; mask-image:radial-gradient(circle at center, black, transparent 78%);
+}
+button,input { font:inherit; }
+.app { display:grid; grid-template-columns:260px minmax(0,1fr); min-height:100vh; }
+.side {
+  position:sticky; top:0; height:100vh; padding:26px 18px; border-right:1px solid var(--line);
+  background:rgba(12,12,12,.76); backdrop-filter:blur(22px); overflow:auto;
+}
+.brand { font-weight:800; font-size:20px; line-height:1.25; margin-bottom:18px; }
+.brand small { display:block; color:var(--muted); font-size:12px; font-weight:400; margin-top:8px; }
+.nav a { display:block; color:var(--ink); text-decoration:none; padding:9px 10px; border-radius:8px; font-size:14px; }
+.nav a:hover,.nav a:focus { background:var(--soft); color:var(--accent); outline:none; }
+.content { padding:28px clamp(18px,4vw,56px) 60px; max-width:1280px; width:100%; }
+.hero {
+  position:relative; min-height:76vh; display:grid; align-items:center; grid-template-columns:1.05fr .95fr; gap:34px;
+  border-bottom:1px solid var(--line); padding-bottom:42px; overflow:hidden;
+}
+ .hero::after {
+  content:none; position:absolute; right:8%; top:12%; width:38vw; max-width:520px; aspect-ratio:1; border-radius:50%;
+ background:radial-gradient(circle,rgba(215,255,63,.18),transparent 62%); filter:blur(8px); z-index:-1;
+}
+.eyebrow { color:var(--accent); font-weight:800; letter-spacing:.16em; font-size:13px; text-transform:uppercase; }
+h1 { font-size:clamp(46px,7.4vw,96px); line-height:.9; margin:10px 0 22px; letter-spacing:-.05em; font-weight:900; }
+h2 { font-size:clamp(26px,3vw,42px); line-height:1.18; margin:0 0 18px; }
+h3 { font-size:20px; margin:0 0 10px; }
+p { margin:0 0 12px; }
+.lead { font-size:19px; color:var(--muted); max-width:760px; font-weight:300; }
+.heroPanel,.card,.action-card,.diagram,.day-card,.phase-card {
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow); backdrop-filter:blur(18px);
+}
+.heroPanel { position:relative; padding:20px; transform:perspective(900px) rotateY(-5deg); }
+.heroPanel::before {
+  content:""; position:absolute; inset:12px; border-radius:22px; border:1px solid rgba(215,255,63,.22); pointer-events:none;
+}
+.stats { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px; }
+.stat { padding:16px; background:rgba(255,255,255,.045); border-radius:18px; border:1px solid rgba(255,255,255,.12); color:var(--muted); }
+.stat b { display:block; font-size:32px; color:var(--ink); line-height:1; font-weight:800; letter-spacing:-.04em; }
+.section { padding:52px 0; border-bottom:1px solid var(--line); }
+.grid { display:grid; gap:16px; }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.card { padding:18px; }
+.tag { display:inline-flex; align-items:center; gap:6px; border:1px solid rgba(215,255,63,.24); padding:5px 9px; border-radius:999px; font-size:12px; color:var(--accent); background:rgba(215,255,63,.07); }
+.kicker { color:var(--muted); font-size:14px; margin-bottom:16px; }
+.dashboard { display:grid; grid-template-columns:1.2fr .8fr; gap:16px; margin-top:22px; }
+.checklist li { margin:8px 0; }
+.tabs,.filters,.cycleBtns { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.tab,.filter,.cycleBtn {
+  border:1px solid var(--line); background:rgba(255,255,255,.035); color:var(--ink); border-radius:999px; padding:8px 12px; cursor:pointer;
+}
+.tab[aria-selected="true"],.filter.active,.cycleBtn.active { background:var(--accent); color:#070707; border-color:var(--accent); }
+.week-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+.day-card { padding:16px; min-height:0; box-shadow:none; }
+.day-card b { display:block; color:var(--accent); }
+.plan-table { width:100%; margin-top:12px; border:0; background:transparent; font-size:13px; }
+.plan-table th,.plan-table td { padding:8px 6px; border-bottom:1px solid rgba(255,255,255,.09); }
+.plan-table th { background:transparent; color:var(--muted); font-weight:500; }
+.plan-action {
+  display:inline-flex; align-items:center; min-height:28px; padding:5px 10px; border-radius:999px;
+  border:1px solid rgba(215,255,63,.82); background:var(--accent); color:#0C0C0C;
+  font-weight:800; cursor:pointer; text-decoration:none; line-height:1.15;
+  box-shadow:0 8px 18px rgba(215,255,63,.12);
+}
+.plan-action:hover { background:#eeff7a; color:#0C0C0C; transform:translateY(-1px); }
+.plan-action:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.plan-note { color:var(--muted); font-size:13px; margin-top:10px; }
+.timeline { display:grid; gap:12px; }
+.phase-card { box-shadow:none; overflow:hidden; }
+.phase-card summary { cursor:pointer; padding:16px 18px; font-weight:800; list-style:none; }
+.phase-card summary::-webkit-details-marker { display:none; }
+.phase-card .phase-body { padding:0 18px 18px; color:var(--muted); }
+.diagramRow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.diagram { padding:16px; box-shadow:none; }
+svg { max-width:100%; height:auto; }
+.tools { position:sticky; top:0; z-index:3; background:rgba(12,12,12,.78); padding:12px 0; backdrop-filter:blur(18px); }
+.search { width:min(520px,100%); padding:12px 16px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.05); color:var(--ink); }
+.search::placeholder { color:rgba(247,248,238,.36); }
+.actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
+.action-card { padding:14px; box-shadow:none; display:grid; gap:12px; }
+.action-top { display:flex; justify-content:space-between; gap:10px; align-items:start; }
+.action-card h3 { margin:0; font-size:18px; }
+.figure { background:rgba(255,255,255,.92); border:1px solid rgba(255,255,255,.16); border-radius:20px; padding:10px; }
+.figure svg { display:block; width:100%; aspect-ratio:320/210; }
+.action-photo {
+  display:block; width:100%; aspect-ratio:320/210; object-fit:contain; border-radius:6px; background:#fff;
+}
+.explain-photo {
+  display:block; width:100%; aspect-ratio:320/210; object-fit:contain; border-radius:8px; background:#fff;
+}
+.heroPanel .explain-photo { aspect-ratio:320/260; }
+.diagram.timeline-photo .explain-photo { aspect-ratio:760/250; }
+.visual-legend {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:0 0 16px;
+}
+.legend-item {
+  display:flex; align-items:center; gap:9px; padding:10px 12px; border:1px solid var(--line);
+  border-radius:18px; background:rgba(255,255,255,.04); color:var(--muted); font-size:13px;
+}
+.legend-swatch { width:18px; height:18px; border-radius:999px; flex:0 0 auto; border:1px solid rgba(29,42,40,.18); }
+.legend-swatch.primary { background:#d84f34; }
+.legend-swatch.secondary { background:#f0a15d; }
+.legend-swatch.arrow { background:#167a68; }
+.legend-swatch.error { background:repeating-linear-gradient(135deg,#9f3e35 0 4px,transparent 4px 8px); }
+.legend-swatch.pose { background:linear-gradient(135deg,#f7f7f4 0 48%,#222 48% 52%,#f7f7f4 52%); }
+.legend-swatch.note { background:linear-gradient(135deg,var(--accent),var(--accent2)); }
+.meta { display:grid; gap:8px; font-size:14px; }
+.meta b { color:var(--accent); }
+.alert { border-left:4px solid var(--accent); padding:12px 14px; background:rgba(215,255,63,.08); border-radius:18px; }
+.cycleResult { min-height:122px; padding:16px; }
+.zoomable { cursor:zoom-in; }
+.lightbox {
+  position:fixed; inset:0; z-index:50; display:none; place-items:center; padding:24px;
+  background:rgba(0,0,0,.86); backdrop-filter:blur(18px);
+}
+.lightbox.open { display:grid; }
+.lightbox img {
+  max-width:min(1120px,94vw); max-height:84vh; object-fit:contain; border-radius:24px;
+  background:white; box-shadow:0 30px 110px rgba(0,0,0,.72);
+}
+.lightbox-caption { margin-top:14px; color:rgba(255,255,255,.72); text-align:center; font-size:14px; }
+.lightbox-close {
+  position:absolute; right:24px; top:20px; width:44px; height:44px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:white; cursor:pointer;
+}
+.detail-modal {
+  position:fixed; inset:0; z-index:49; display:none; place-items:center; padding:24px;
+  background:rgba(0,0,0,.78); backdrop-filter:blur(16px);
+}
+.detail-modal.open { display:grid; }
+.detail-card {
+  width:min(920px,94vw); max-height:86vh; overflow:auto; border-radius:28px; padding:18px;
+  background:linear-gradient(145deg,rgba(28,28,28,.96),rgba(15,15,15,.96)); border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 110px rgba(0,0,0,.72);
+}
+.detail-head { display:flex; justify-content:space-between; gap:16px; align-items:start; margin-bottom:14px; }
+.detail-close { border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:white; border-radius:999px; width:38px; height:38px; cursor:pointer; }
+.detail-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:16px; }
+.detail-grid .figure { margin:0; }
+.detail-list { display:grid; gap:9px; color:var(--muted); }
+.detail-list b { color:var(--accent); }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+th,td { padding:11px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { background:rgba(215,255,63,.10); color:var(--accent); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+@media (max-width:980px) {
+  .app { grid-template-columns:1fr; }
+  .side { position:relative; height:auto; border-right:0; border-bottom:1px solid var(--line); }
+  .nav { display:grid; grid-template-columns:repeat(2,1fr); }
+  .hero,.dashboard,.diagramRow,.grid-3,.grid-2 { grid-template-columns:1fr; }
+  .week-grid,.actions { grid-template-columns:1fr 1fr; }
+  .detail-grid { grid-template-columns:1fr; }
+  .visual-legend { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:620px) {
+  .content { padding:18px 14px 46px; }
+  .week-grid,.actions,.stats { grid-template-columns:1fr; }
+  .visual-legend { grid-template-columns:1fr; }
+  h1 { font-size:36px; }
+}
+@media print {
+  .side,.tools,.filters,.tabs,.cycleBtns { display:none !important; }
+  .app,.content { display:block; padding:0; max-width:none; }
+  body { background:white; color:#1d2a28; }
+  .heroPanel,.card,.action-card,.diagram,.day-card,.phase-card,.stat,.legend-item { background:white; color:#1d2a28; box-shadow:none; border-color:#d9d0c3; }
+  .lead,.kicker,.phase-card .phase-body,.meta { color:#41504c; }
+  .section { page-break-inside:avoid; }
+  .action-card,.card,.diagram,.day-card,.phase-card { box-shadow:none; break-inside:avoid; }
+} /* Hero Y2K neo brutal editorial system. */ .hero{min-height:74vh;padding:clamp(28px,4.4vw,56px);border:4px solid #000;border-radius:0;background:#fff;color:#000;box-shadow:10px 10px 0 #000;gap:clamp(24px,4vw,48px);align-items:center;background-image:none}.hero::after{display:none}.hero .eyebrow{display:inline-block;color:#000;background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #FF7A00;padding:6px 10px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.hero h1{color:#FF7A00;max-width:820px;font-family:Impact,Oswald,Bebas Neue,Arial Narrow,sans-serif;font-size:clamp(76px,12vw,156px);line-height:.82;letter-spacing:-.055em;font-weight:900;margin:20px 0 8px;text-transform:uppercase;text-shadow:0 0 15px rgba(255,122,0,.72),0 0 30px rgba(255,122,0,.38)}.hero .hero-subtitle{color:#000;font-family:Impact,Oswald,Bebas Neue,Arial Narrow,sans-serif;font-size:clamp(28px,4.4vw,58px);line-height:.95;letter-spacing:-.035em;font-weight:900;margin:0 0 18px;text-transform:uppercase}.hero .lead{color:#000;max-width:690px;font-size:18px;line-height:1.7;font-weight:500;text-decoration:underline wavy #FF7A00;text-decoration-thickness:1.5px;text-underline-offset:6px}.hero .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}.hero .stat{padding:18px 20px;border:3px solid #000;border-radius:0;background:#fff;color:#000;box-shadow:6px 6px 0 #000;transition:box-shadow .12s ease}.hero .stat:hover{box-shadow:6px 6px 0 #FF7A00}.hero .stat b{display:block;margin-bottom:8px;color:#000;font-family:Impact,Oswald,Bebas Neue,Arial Narrow,sans-serif;font-size:40px;line-height:1;font-weight:900;letter-spacing:-.03em}.hero .heroPanel{padding:18px;border:3px solid #000;border-radius:0;background:#fff;box-shadow:8px 8px 0 #000;backdrop-filter:none;transform:none}.hero .heroPanel::before{display:none}.hero #heroDiagram{display:none}.hero .heroPanel .kicker{margin:0;color:#000;font-size:14px;line-height:1.65;font-weight:900;text-align:left;border-top:6px solid #000;padding-top:10px}.hero .heroPanel .kicker mark{background:#FF7A00;color:#fff;padding:1px 5px;font-weight:900}@media (max-width:620px){.hero{min-height:auto;gap:22px;padding:22px 16px;border-width:3px;box-shadow:7px 7px 0 #000}.hero h1{font-size:62px;line-height:.86}.hero .hero-subtitle{font-size:28px}.hero .lead{font-size:16px;line-height:1.72}.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero .stat{padding:15px;box-shadow:4px 4px 0 #000}.hero .stat b{font-size:30px}.hero .heroPanel{padding:12px;box-shadow:5px 5px 0 #000}} /* Full page Y2K neo brutal system. */ :root{--paper:#FFFFFF;--ink:#000000;--muted:#333333;--line:#000000;--card:#FFFFFF;--accent:#FF7A00;--accent2:#FF7A00;--soft:#FFF4E8;--warm:#FFFFFF;--danger:#FF0000;--shadow:6px 6px 0 #000000}html{background:#fff}body{background:#fff!important;color:#000!important;background-image:none!important;font-family:Impact,Oswald, Arial Narrow,Microsoft YaHei,PingFang SC,sans-serif}body::before{display:none!important}.app{background:#fff}.side{background:#fff!important;color:#000;border-right:4px solid #000;box-shadow:6px 0 0 #000;backdrop-filter:none}.brand{font-family:Impact,Oswald,Arial Narrow,Microsoft YaHei,sans-serif;color:#000;font-size:24px;text-transform:uppercase;letter-spacing:-.03em}.brand small{color:#000;font-weight:800;letter-spacing:0}.nav a{color:#000;border:2px solid transparent;border-radius:0;font-weight:900}.nav a:hover,.nav a:focus{background:#FF7A00;color:#fff;border-color:#000;outline:none;box-shadow:4px 4px 0 #000}.content{background:#fff}.section{border-bottom:4px solid #000;padding:56px 0}.section h2{display:inline-block;color:#000;background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #FF7A00;padding:8px 14px;font-family:Impact,Oswald,Arial Narrow,Microsoft YaHei,sans-serif;font-weight:900;letter-spacing:-.04em;text-transform:uppercase}.card,.action-card,.diagram,.day-card,.phase-card,.legend-item{background:#fff!important;color:#000!important;border:3px solid #000!important;border-radius:0!important;box-shadow:6px 6px 0 #000!important;backdrop-filter:none!important}.card,.diagram,.day-card,.phase-card,.action-card{padding:18px}.card h3,.diagram h3,.action-card h3,.day-card h3{font-family:Impact,Oswald,Arial Narrow,Microsoft YaHei,sans-serif;color:#000;font-weight:900;letter-spacing:-.03em}.kicker,.lead,.phase-card .phase-body,.meta,.plan-note{color:#000!important}.tag{border:2px solid #000;border-radius:0;background:#FF7A00;color:#fff;font-weight:900;box-shadow:3px 3px 0 #000}.alert{border:3px solid #000;border-left:12px solid #FF7A00;background:#fff;color:#000;border-radius:0;font-weight:800;box-shadow:4px 4px 0 #000}.tabs,.filters,.cycleBtns{gap:10px}.tab,.filter,.cycleBtn{border:3px solid #000;background:#fff;color:#000;border-radius:0;font-weight:900;box-shadow:4px 4px 0 #000;transition:box-shadow .12s ease,background .12s ease,color .12s ease}.tab[aria-selected=true],.filter.active,.cycleBtn.active,.tab:hover,.filter:hover,.cycleBtn:hover{background:#FF7A00;color:#fff;border-color:#000;box-shadow:4px 4px 0 #000}.tools{background:#fff!important;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:14px;margin-bottom:14px;backdrop-filter:none}.search{background:#fff;color:#000;border:3px solid #000;border-radius:0;font-weight:900;box-shadow:4px 4px 0 #000}.search::placeholder{color:#555}.week-grid,.actions,.grid,.dashboard,.diagramRow{gap:18px}.day-card b{color:#FF7A00;font-family:Impact,Oswald,Arial Narrow,Microsoft YaHei,sans-serif;font-size:18px}.plan-table{background:#fff;color:#000;border:3px solid #000;border-radius:0}.plan-table th,.plan-table td{border-bottom:2px solid #000;color:#000}.plan-table th,th{background:#FF7A00!important;color:#fff!important;font-weight:900}.plan-action{background:#fff;color:#000;border:2px solid #000;border-radius:0;box-shadow:3px 3px 0 #000;font-weight:900}.plan-action:hover{background:#FF7A00;color:#fff;transform:none;box-shadow:3px 3px 0 #000}.phase-card summary{color:#000;font-family:Impact,Oswald,Arial Narrow,Microsoft YaHei,sans-serif;font-size:20px}.figure{background:#fff;border:3px solid #000;border-radius:0;box-shadow:4px 4px 0 #000}.action-photo,.explain-photo{border-radius:0;background:#fff}.visual-legend{gap:12px}.legend-item{font-weight:900}.meta b,.detail-list b{color:#FF7A00!important}.cycleResult{border:3px solid #000;box-shadow:6px 6px 0 #000;background:#fff}.cycleResult h3{color:#FF7A00;font-family:Impact,Oswald,Arial Narrow,Microsoft YaHei,sans-serif}table{background:#fff;color:#000;border:3px solid #000;border-radius:0}td,th{border-bottom:2px solid #000}.lightbox,.detail-modal{background:rgba(0,0,0,.88)}.detail-card{background:#fff;color:#000;border:4px solid #000;border-radius:0;box-shadow:10px 10px 0 #FF7A00}.detail-close,.lightbox-close{background:#FF7A00;color:#fff;border:3px solid #000;border-radius:0}.detail-list{color:#000}.hero{min-height:74vh;padding:clamp(28px,4.4vw,56px);border:4px solid #000;border-radius:0;background:#fff;color:#000;box-shadow:10px 10px 0 #000;gap:clamp(24px,4vw,48px);align-items:center;background-image:none}.hero::after{display:none}.hero .eyebrow{display:inline-block;color:#000;background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #FF7A00;padding:6px 10px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.hero h1{color:#FF7A00;max-width:820px;font-family:Impact,Oswald,Bebas Neue,Arial Narrow,sans-serif;font-size:clamp(76px,12vw,156px);line-height:.82;letter-spacing:-.055em;font-weight:900;margin:20px 0 8px;text-transform:uppercase;text-shadow:0 0 15px rgba(255,122,0,.72),0 0 30px rgba(255,122,0,.38)}.hero .hero-subtitle{color:#000;font-family:Impact,Oswald,Bebas Neue,Arial Narrow,sans-serif;font-size:clamp(28px,4.4vw,58px);line-height:.95;letter-spacing:-.035em;font-weight:900;margin:0 0 18px;text-transform:uppercase}.hero .lead{color:#000;max-width:690px;font-size:18px;line-height:1.7;font-weight:500;text-decoration:underline wavy #FF7A00;text-decoration-thickness:1.5px;text-underline-offset:6px}.hero .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}.hero .stat{padding:18px 20px;border:3px solid #000;border-radius:0;background:#fff;color:#000;box-shadow:6px 6px 0 #000;transition:box-shadow .12s ease}.hero .stat:hover{box-shadow:6px 6px 0 #FF7A00}.hero .stat b{display:block;margin-bottom:8px;color:#000;font-family:Impact,Oswald,Bebas Neue,Arial Narrow,sans-serif;font-size:40px;line-height:1;font-weight:900;letter-spacing:-.03em}.hero .heroPanel{padding:18px;border:3px solid #000;border-radius:0;background:#fff;box-shadow:8px 8px 0 #000;backdrop-filter:none;transform:none}.hero .heroPanel::before{display:none}.hero #heroDiagram{display:none}.hero .heroPanel .kicker{margin:0;color:#000;font-size:14px;line-height:1.65;font-weight:900;text-align:left;border-top:6px solid #000;padding-top:10px}.hero .heroPanel .kicker mark{background:#FF7A00;color:#fff;padding:1px 5px;font-weight:900}@media (max-width:980px){.side{border-right:0;border-bottom:4px solid #000;box-shadow:0 6px 0 #000}.nav{grid-template-columns:repeat(2,1fr)}}@media (max-width:620px){.content{padding:18px 14px 46px}.hero{min-height:auto;gap:22px;padding:22px 16px;border-width:3px;box-shadow:7px 7px 0 #000}.hero h1{font-size:62px;line-height:.86}.hero .hero-subtitle{font-size:28px}.hero .lead{font-size:16px;line-height:1.72}.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero .stat{padding:15px;box-shadow:4px 4px 0 #000}.hero .stat b{font-size:30px}.hero .heroPanel{padding:12px;box-shadow:5px 5px 0 #000}.section h2{font-size:28px}.visual-legend{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">女性健身训练助手<small>半年塑形 · 体态修复 · 动作图解</small></div>
+  <nav class="nav" aria-label="页面目录">
+    <a href="#dashboard">目标概览</a>
+    <a href="#principles">训练原则</a>
+    <a href="#piercing">脐钉避压调整</a>
+    <a href="#week">本周怎么练</a>
+    <a href="#sixmonths">半年怎么进阶</a>
+    <a href="#actions">动作怎么做</a>
+    <a href="#cycle">经期/疲劳怎么调</a>
+    <a href="#nutrition">饮食和恢复</a>
+    <a href="#tracking">记录调整</a>
+  </nav>
+</aside>
+<main class="content">
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow">女性 · 腰腹体态 · 运动感身材</div>
+    <h1>SUKIYAKI</h1><h2 class='hero-subtitle'>FITNESS GIRL半年训练方案</h2>
+    <p class="lead">这不是一份只追求掉秤的计划。它把力量训练、核心稳定、体态修复、周期调整和饮食恢复整合成一个能长期执行的训练系统。</p>
+    <div class="stats" aria-label="核心目标">
+      <div class="stat"><b>24</b>动作图解卡</div>
+      <div class="stat"><b>6个月</b>阶段进阶</div>
+      <div class="stat"><b>4-5天</b>每周训练</div>
+      <div class="stat"><b>10分钟</b>每日体态修复</div>
+    </div>
+  </div>
+  <div class="heroPanel">
+    <div id="heroDiagram"></div>
+    <p class="kicker">主线：<mark>减少小腹前顶感</mark>，改善富贵包、圆肩驼背和骨盆/肋骨控制，同时建立臀腿、背部和核心的运动感。</p>
+  </div>
+</section>
+
+<section class="section" id="dashboard">
+  <h2>目标概览</h2>
+  <div class="dashboard">
+    <div class="card">
+      <h3>这半年要看的不是体重，而是身体成分和体态</h3>
+      <ul class="checklist">
+        <li>腰围/小腹围下降2-5cm，或放松站姿下前顶感明显减少。</li>
+        <li>臀腿、背部和肩后束更紧实，站姿更挺。</li>
+        <li>深蹲、臀推、罗马尼亚硬拉、划船等动作稳定进步。</li>
+        <li>睡眠、月经和训练恢复保持稳定，不用极端节食换短期数字。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>每日最低执行线</h3>
+      <p><span class="tag">8000-10000步</span> <span class="tag">蛋白75-95g</span> <span class="tag">体态8-12分钟</span></p>
+      <p class="alert">如果只能做一点点：先保证快走、蛋白质和每日体态修复。不要把计划搞成全有或全无。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="principles">
+  <h2>我为什么这样练</h2>
+  <div class="grid grid-3">
+    <div class="card"><h3>肌肉是长期资产</h3><p>肌肉不仅让身体紧致，也是血糖蓄水池、骨骼保护层和行动力来源。48kg继续硬减，容易瘦弱但小腹仍鼓。</p></div>
+    <div class="card"><h3>腹部靠系统解决</h3><p>小腹前顶常来自脂肪、骨盆前倾、肋骨外翻、核心控制不足和久坐压力。训练必须同时处理臀腿、背部、呼吸和核心。</p></div>
+    <div class="card"><h3>强度比堆时间重要</h3><p>训练要有足够机械张力，也要留恢复。动作一致性比每周换花样更重要。</p></div>
+  </div>
+  <div class="diagramRow" style="margin-top:16px">
+    <div class="diagram"><h3>小腹前顶成因</h3><div id="bellyDiagram"></div></div>
+    <div class="diagram"><h3>体态链路</h3><div id="postureDiagram"></div></div>
+    <div class="diagram"><h3>二分化结构</h3><div id="splitDiagram"></div></div>
+  </div>
+</section>
+
+<section class="section" id="piercing">
+  <h2>脐钉避压调整</h2>
+  <p class="kicker">脐钉新打或肚脐不适时，避开所有俯卧压肚子的动作，优先选择站姿、靠墙和仰卧替代版本。</p>
+  <div class="grid grid-3">
+    <div class="card"><h3>直接替换</h3><p><b>俯卧Y-T-W</b> 改为 <b>墙面Y-T-W</b>；<b>俯卧Y-T-W+胸肌拉伸</b> 改为 <b>墙面Y-T-W+门框胸肌拉伸</b>。</p></div>
+    <div class="card"><h3>暂时慎用</h3><p>山羊挺身/罗马椅、俯卧超人、俯卧游泳式、趴地胸椎伸展、任何让肚脐顶住垫子的动作。</p></div>
+    <div class="card"><h3>执行规则</h3><p>脐钉新打、红肿、渗液、疼痛、被衣服勾到时，腹部接触地面的动作全部取消；恢复稳定后也先用无压迫版本。</p></div>
+  </div>
+</section>
+
+<section class="section" id="week">
+  <h2>本周怎么练</h2>
+  <p class="kicker">标准周适合时间稳定的阶段；忙碌周用于出差、工作压力大、经前疲劳或恢复不足时。</p>
+  <div class="tabs" role="tablist" aria-label="周计划切换">
+    <button class="tab" role="tab" aria-selected="true" data-week="standard">标准周</button>
+    <button class="tab" role="tab" aria-selected="false" data-week="busy">忙碌周</button>
+  </div>
+  <div id="weekGrid" class="week-grid"></div>
+</section>
+
+<section class="section" id="sixmonths">
+  <h2>半年怎么进阶</h2>
+  <div class="diagram" style="margin-bottom:16px"><div id="timelineDiagram"></div></div>
+  <div class="timeline" id="phaseList"></div>
+</section>
+
+<section class="section" id="actions">
+  <h2>动作怎么做</h2>
+  <p class="kicker">搜索动作名，或按训练目标筛选。图片用于理解动作姿势和发力方向，最终以动作要点、无痛范围和自身控制感为准。</p>
+  <div class="visual-legend" aria-label="动作图例">
+    <div class="legend-item"><span class="legend-swatch primary"></span>红橙色：主要发力肌群</div>
+    <div class="legend-item"><span class="legend-swatch secondary"></span>浅橙色：辅助稳定肌群</div>
+    <div class="legend-item"><span class="legend-swatch pose"></span>姿势图：理解身体位置</div>
+    <div class="legend-item"><span class="legend-swatch note"></span>文字要点：判断动作质量</div>
+  </div>
+  <div class="tools">
+    <label class="sr-only" for="search">搜索动作</label>
+    <input class="search" id="search" type="search" placeholder="搜索：臀推、死虫、下拉、90/90...">
+    <div class="filters" aria-label="动作分类">
+      <button class="filter active" data-cat="全部">全部</button>
+      <button class="filter" data-cat="臀腿">臀腿</button>
+      <button class="filter" data-cat="背部">背部</button>
+      <button class="filter" data-cat="核心">核心</button>
+      <button class="filter" data-cat="体态">体态</button>
+      <button class="filter" data-cat="热身放松">热身放松</button>
+    </div>
+  </div>
+  <div class="actions" id="actionList"></div>
+</section>
+
+<section class="section" id="cycle">
+  <h2>经期/疲劳怎么调</h2>
+  <div class="grid grid-2">
+    <div class="diagram"><h3>周期强度轮盘</h3><div id="cycleDiagram"></div></div>
+    <div class="card">
+      <h3>今天适合怎么练？</h3>
+      <div class="cycleBtns" aria-label="周期状态选择">
+        <button class="cycleBtn active" data-cycle="period">经期前3天</button>
+        <button class="cycleBtn" data-cycle="follicular">卵泡期</button>
+        <button class="cycleBtn" data-cycle="luteal">黄体期</button>
+        <button class="cycleBtn" data-cycle="pms">经前疲劳</button>
+      </div>
+      <div class="cycleResult" id="cycleResult" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="nutrition">
+  <h2>饮食和恢复</h2>
+  <div class="grid grid-2">
+    <div class="diagram"><h3>餐盘法</h3><div id="plateDiagram"></div></div>
+    <div class="card">
+      <h3>基础目标</h3>
+      <table>
+        <tr><th>项目</th><th>建议</th></tr>
+        <tr><td>蛋白质</td><td>每天75-95g；训练后优先补充。</td></tr>
+        <tr><td>主食</td><td>不断碳，训练前后尤其要留碳水。</td></tr>
+        <tr><td>水和电解质</td><td>每天1.8-2.2L；黄体期更重视补水。</td></tr>
+        <tr><td>断食</td><td>不建议激进断食；12小时夜间空腹已经足够。</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tracking">
+  <h2>记录调整</h2>
+  <div class="grid grid-3">
+    <div class="card"><h3>每4周记录</h3><p>体重周平均、腰围、小腹围、正侧背照片、训练重量、睡眠和疲劳。</p></div>
+    <div class="card"><h3>腰围不变</h3><p>每天多走2000步，或每天少吃约150kcal，不要先砍掉力量训练。</p></div>
+    <div class="card"><h3>恢复变差</h3><p>减少间歇和训练量，保留动作质量、快走、睡眠和蛋白质。</p></div>
+  </div>
+</section>
+</main>
+</div>
+<div class="detail-modal" id="detailModal" aria-hidden="true" role="dialog" aria-label="动作详情">
+  <article class="detail-card" id="detailCard"></article>
+</div>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="图片放大预览">
+  <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+  <div>
+    <img id="lightboxImg" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<script>
+const actions = [
+{name:`杯式深蹲`,cat:`臀腿`,muscle:`股四头肌、臀大肌、内收肌、核心`,cue:`哑铃贴胸，脚掌踩稳，膝盖朝脚尖方向，下蹲和起身都保持躯干稳定。`,mistake:`膝盖内扣、脚跟离地、弯腰塌背、只折腰不屈髋。`,alt:`徒手深蹲、箱式深蹲、腿举`,caution:`膝痛明显时降低深度。`,pose:`squat`,image:`action-images/goblet-squat.png`},
+{name:`罗马尼亚硬拉`,cat:`臀腿`,muscle:`腘绳肌、臀大肌、竖脊肌等长稳定`,cue:`膝微屈，髋向后推，重量贴近大腿，感到大腿后侧拉伸后用臀腿带回。`,mistake:`弯腰找地、膝盖锁死、重量离身体太远、起身时腰先顶。`,alt:`臀桥、绳索拉臀、架上硬拉`,caution:`腰痛时先暂停，回到髋铰链练习。`,pose:`hinge`,image:`action-images/romanian-deadlift.png`},
+{name:`臀桥/臀推`,cat:`臀腿`,muscle:`臀大肌、腘绳肌辅助`,cue:`脚跟踩地，顶端收臀，骨盆轻后倾，肋骨不外翻，下放可控。`,mistake:`腰椎反弓顶起、脚太远、大腿后侧抽筋、顶端过度挺腰。`,alt:`徒手臀桥、弹力带臀桥、绳索后踢`,caution:`腰酸明显时减重并缩短幅度。`,pose:`hipthrust`,image:`action-images/hip-thrust.png`},
+{name:`保加利亚分腿蹲`,cat:`臀腿`,muscle:`臀大肌、股四头肌、内收肌`,cue:`前脚踩稳，身体可略前倾，下蹲时膝盖对准脚尖，起身以前脚发力。`,mistake:`后脚用力过多、前膝内扣、身体左右晃、步距太短。`,alt:`箭步蹲、台阶上步、分腿蹲`,caution:`膝盖不适时改台阶上步。`,pose:`lunge`,image:`action-images/bulgarian-split-squat.png`},
+{name:`高位下拉`,cat:`背部`,muscle:`背阔肌、大圆肌、下斜方肌`,cue:`先沉肩，肘向身体两侧下拉，拉到锁骨附近，回放保持控制。`,mistake:`耸肩、身体后仰过多、用手臂硬拽、拉到脖子后方。`,alt:`弹力带下拉、辅助引体、直臂下压`,caution:`肩痛时缩小幅度并降低重量。`,pose:`pulldown`,image:`action-images/lat-pulldown.png`},
+{name:`坐姿划船/单臂哑铃划船`,cat:`背部`,muscle:`菱形肌、中下斜方肌、背阔肌、肩后束`,cue:`胸口打开，肩胛向后下方收，肘沿身体两侧拉，回放不塌肩。`,mistake:`耸肩、含胸、用腰甩、手腕用力过多。`,alt:`弹力带划船、器械划船、胸托划船`,caution:`腰不稳时优先坐姿或胸托版本。`,pose:`row`,image:`action-images/seated-row.png`},
+{name:`面拉`,cat:`体态`,muscle:`肩后束、菱形肌、斜方肌中下束、冈下肌`,cue:`绳索拉向眉眼高度，肘略高，肩胛后收下沉，动作慢一点。`,mistake:`耸肩、腰后仰、拉得太低、重量过大变成划船。`,alt:`弹力带面拉、反向飞鸟、墙面Y-T-W`,caution:`肩撞击疼痛时减小幅度。`,pose:`facepull`,image:`action-images/face-pull.png`},
+{name:`墙面Y-T-W`,cat:`体态`,muscle:`下斜方肌、菱形肌、肩后束、肩外旋肌群`,cue:`背靠墙或俯身扶墙，肋骨下沉，下巴微收，手臂做Y/T/W形，幅度小但控制强。`,mistake:`耸肩、腰椎反弓、肋骨外翻、追求大幅度。`,alt:`墙天使、弹力带拉开、面拉`,caution:`脐钉、腹部敏感或不适时优先用这个版本，不做俯卧压腹版本。`,pose:`ytw`,image:`action-images/wall-ytw.png`},
+{name:`死虫`,cat:`核心`,muscle:`腹横肌、腹直肌深层控制、髂腰肌协调`,cue:`腰背轻贴地，肋骨下沉，对侧手脚缓慢伸展，全程保持呼吸。`,mistake:`腰离地、憋气、动作太快、腿放太低。`,alt:`脚跟点地、90/90呼吸、平板支撑`,caution:`腰酸时缩短腿伸展幅度。`,pose:`deadbug`,image:`action-images/dead-bug.png`},
+{name:`鸟狗`,cat:`核心`,muscle:`核心、臀大肌、多裂肌、肩胛稳定肌`,cue:`四点支撑，骨盆保持水平，对侧手脚伸直，停1-2秒再回。`,mistake:`腰塌、骨盆旋转、抬腿过高、耸肩。`,alt:`死虫、Pallof Press、跪姿后踢`,caution:`手腕不适时改前臂支撑。`,pose:`birddog`,image:`action-images/bird-dog.png`},
+{name:`Pallof Press 抗旋转`,cat:`核心`,muscle:`腹斜肌、腹横肌、臀中肌稳定`,cue:`身体侧对阻力，双手从胸前推出，骨盆和肩保持正，不被拉转。`,mistake:`身体跟着旋转、耸肩、腰椎反弓、阻力过大。`,alt:`侧支撑、死虫、农夫走`,caution:`肩不适时降低阻力。`,pose:`pallof`,image:`action-images/pallof-press.png`},
+{name:`侧支撑`,cat:`核心`,muscle:`腹斜肌、臀中肌、肩稳定肌`,cue:`肘在肩下，身体成一直线，骨盆不要向后转，保持自然呼吸。`,mistake:`塌腰、耸肩、憋气、追求时间导致变形。`,alt:`屈膝侧支撑、Pallof Press`,caution:`肩痛时改Pallof Press。`,pose:`sideplank`,image:`action-images/side-plank.png`},
+{name:`下巴回收`,cat:`体态`,muscle:`颈深屈肌`,cue:`像把下巴水平向后收，不是低头；后颈拉长，停2秒。`,mistake:`低头、用力过猛、耸肩、憋气。`,alt:`靠墙下巴回收、仰卧下巴回收`,caution:`头晕或颈痛明显时停止。`,pose:`chintuck`,image:`action-images/chin-tuck.png`},
+{name:`墙天使`,cat:`体态`,muscle:`中下斜方肌、肩外旋肌群`,cue:`背靠墙，肋骨下沉，手臂沿墙缓慢上滑，下巴微收。`,mistake:`腰拱、肋骨外翻、耸肩、手臂强行贴墙。`,alt:`地面雪天使、弹力带拉开`,caution:`肩痛时减少幅度。`,pose:`wallangel`,image:`action-images/wall-angel.png`},
+{name:`髂腰肌拉伸`,cat:`热身放松`,muscle:`髋前侧、大腿前侧上方`,cue:`弓步跪姿，后侧臀部收紧，骨盆微后倾，身体微向前。`,mistake:`腰椎前顶、骨盆不后倾、只压膝盖。`,alt:`沙发拉伸、站姿股四头肌拉伸`,caution:`膝盖跪地疼时垫软垫。`,pose:`hipflexor`,image:`action-images/hip-flexor-stretch.png`},
+{name:`猫式伸展`,cat:`热身放松`,muscle:`胸椎/腰椎活动度、呼吸配合`,cue:`四点支撑，吸气轻伸展，呼气慢慢拱背，动作和呼吸同步。`,mistake:`只动脖子、塌腰过度、耸肩、速度太快。`,alt:`坐姿胸椎旋转、泡沫轴胸椎伸展`,caution:`手腕痛可改前臂支撑。`,pose:`catcow`,image:`action-images/cat-cow.png`},
+{name:`墙面Y-T-W + 门框胸肌拉伸`,cat:`体态`,muscle:`中下斜方肌、菱形肌、肩后束、胸肌伸展`,cue:`先做墙面Y/T/W各8-12次，马上接门框胸肌拉伸30-40秒。全程不让肚脐压地。`,mistake:`耸肩、抬头、腰椎代偿、拉伸时肋骨外翻。`,alt:`墙天使+门框拉胸、弹力带拉开+胸肌拉伸`,caution:`脐钉、腹部伤口或肚脐摩擦不适时，避免所有俯卧压腹版本。`,pose:`ytwstretch`,image:`action-images/wall-ytw-doorway-chest-stretch.png`},
+{name:`瑜伽砖跪姿俯卧撑`,cat:`背部`,muscle:`胸大肌、肱三头肌、前三角肌、核心稳定`,cue:`膝盖垫软垫，双手垫高增加幅度，身体从肩到膝保持直线。`,mistake:`腰塌、臀部撅起、脖子前伸、肩膀耸到耳朵。`,alt:`推墙俯卧撑、上斜俯卧撑、器械推胸`,caution:`手腕或肩痛时改推墙。`,pose:`pushup`,image:`action-images/kneeling-pushup-blocks.png`},
+{name:`俯身弹力带肩胛训练`,cat:`体态`,muscle:`下斜方肌、前锯肌、肩外旋肌群、肩后束`,cue:`俯身保持脊柱中立，弹力带轻阻力，动作小而稳。`,mistake:`用腰甩、耸肩、手臂乱摆、阻力太大。`,alt:`弹力带面拉、墙滑、Y-T-W`,caution:`肩关节不适时用更轻弹力带。`,pose:`scapband`,image:`action-images/bent-over-band-scapular.png`},
+{name:`波浪式山羊挺身`,cat:`背部`,muscle:`竖脊肌、臀大肌、腘绳肌协同`,cue:`从脊柱逐节控制，慢速展开，顶端不过度反弓。`,mistake:`腰椎猛甩、抬头过高、顶端硬顶腰。`,alt:`鸟狗、臀桥、罗马尼亚硬拉轻重量`,caution:`腰痛、椎间盘问题未评估、脐钉新打或肚脐被器械垫压到时先不做。`,pose:`backextension`,image:`action-images/back-extension.png`},
+{name:`髋关节活动度训练`,cat:`热身放松`,muscle:`屈髋、外旋、内旋能力`,cue:`选择90/90转髋、动态弓步或髋绕环，动作慢，骨盆稳定。`,mistake:`用腰代替髋动、膝盖硬扭、追求大幅度。`,alt:`90/90转髋、髋CARs`,caution:`髋夹痛时减小幅度。`,pose:`hipmobility`,image:`action-images/hip-mobility-9090.png`},
+{name:`弹力带侧滑步`,cat:`臀腿`,muscle:`臀中肌、臀小肌、髋外展肌群`,cue:`微屈髋屈膝，脚尖和膝盖朝前，左右各10步。`,mistake:`身体左右晃、膝盖内扣、脚拖地、步子过大。`,alt:`蚌式开合、侧卧抬腿、怪兽走`,caution:`膝痛时降低弹力带阻力。`,pose:`lateralwalk`,image:`action-images/band-lateral-walk.png`},
+{name:`泡沫轴下肢梳理`,cat:`热身放松`,muscle:`阔筋膜张肌、臀肌、股四头肌等`,cue:`每个区域30-60秒，慢速滚动，紧张点停留呼吸。`,mistake:`速度太快、越痛越压、直接重压关节或骨点。`,alt:`拉伸、筋膜球、轻松快走`,caution:`静脉曲张或急性损伤区域不滚压。`,pose:`foamroll`,image:`action-images/foam-roll-lower-body.png`},
+{name:`90/90呼吸`,cat:`核心`,muscle:`腹横肌、膈肌、盆底协同`,cue:`仰卧髋膝90度，呼气肋骨下沉、骨盆轻后倾，吸气扩张侧腰。`,mistake:`用脖子吸气、耸肩、腰拱、肚子只向前顶。`,alt:`仰卧腹式呼吸、死虫预备位呼吸`,caution:`头晕时暂停，改自然呼吸。`,pose:`breathing`,image:`action-images/9090-breathing.png`}
+];
+const explainImages = {
+ hero:'explain-images/posture-comparison.png',
+ belly:`explain-images/belly-causes.png`,
+ posture:`explain-images/posture-comparison.png`,
+ split:`explain-images/split-structure.png`,
+ cycle:`explain-images/cycle-wheel.png`,
+ plate:`explain-images/plate-method.png`,
+ timeline:`explain-images/six-month-timeline.png`
+};
+
+const standardWeek = [
+ {day:'周一',type:'四肢日',focus:'臀腿力量 + 髋/骨盆控制',note:'RPE 6-7，先学稳定再加重量。',items:[
+  ['髋关节活动度训练','2组 x 8次/侧','30秒'],['杯式深蹲','3组 x 10-12次','75秒'],['罗马尼亚硬拉','3组 x 10次','90秒'],['臀桥/臀推','3组 x 12次','75秒'],['弹力带侧滑步','2组 x 12步/侧','45秒'],['死虫','2组 x 8次/侧','30秒']
+ ]},
+ {day:'周二',type:'躯干日',focus:'胸椎/肩胛 + 背部体态',note:'不追求力竭，重点是沉肩、肩胛控制和呼吸。',items:[
+  ['猫式伸展','2组 x 8次','30秒'],['墙面Y-T-W','2组 x 8次/形','45秒'],['瑜伽砖跪姿俯卧撑','3组 x 8-10次','60秒'],['高位下拉','3组 x 10-12次','75秒'],['俯身弹力带肩胛训练','2组 x 12次','45秒'],['90/90呼吸','2组 x 5呼吸','30秒']
+ ]},
+ {day:'周三',type:'恢复日',focus:'有氧 + 核心稳定',note:'低强度，不累加疲劳。快走/骑车 35-45 分钟。',items:[
+  ['鸟狗','2组 x 8次/侧','30秒'],['侧支撑','2组 x 20-30秒/侧','45秒'],['90/90呼吸','2组 x 5呼吸','30秒']
+ ]},
+ {day:'周四',type:'四肢日',focus:'臀腿容量 + 单侧训练',note:'单侧动作先稳膝盖和骨盆，重量宁轻不晃。',items:[
+  ['弹力带侧滑步','2组 x 12步/侧','45秒'],['保加利亚分腿蹲','3组 x 8-10次/侧','90秒'],['罗马尼亚硬拉','3组 x 10次','90秒'],['臀桥/臀推','4组 x 8-10次','90秒'],['Pallof Press 抗旋转','2组 x 10次/侧','45秒']
+ ]},
+ {day:'周五',type:'躯干日',focus:'上肢推拉 + 核心',note:'推拉平衡，避免耸肩和腰椎代偿。',items:[
+  ['坐姿划船/单臂哑铃划船','3组 x 10-12次','75秒'],['瑜伽砖跪姿俯卧撑','3组 x 8-10次','60秒'],['面拉','2组 x 12-15次','45秒'],['侧支撑','2组 x 20-30秒/侧','45秒'],['墙天使','2组 x 8-10次','30秒']
+ ]},
+ {day:'周六',type:'修复日',focus:'低强度有氧 + 体态',note:'快走 45-60 分钟，配合日常体态修复。',items:[
+  ['墙面Y-T-W + 门框胸肌拉伸','2轮','30秒'],['下巴回收','2组 x 8次','30秒'],['髂腰肌拉伸','2组 x 40秒/侧','30秒'],['泡沫轴下肢梳理','每区30-60秒','按需']
+ ]},
+ {day:'周日',type:'休息',focus:'完整休息',note:'散步可以，别把休息日偷偷练成第6次强度课。',items:[
+  ['90/90呼吸','1-2组 x 5呼吸','可选']
+ ]}
+];
+const busyWeek = [
+ {day:'第1天',type:'四肢日',focus:'臀腿力量',note:'保留最关键动作，45分钟内完成。',items:[['杯式深蹲','3组 x 10次','75秒'],['罗马尼亚硬拉','3组 x 10次','90秒'],['臀桥/臀推','3组 x 10次','75秒'],['死虫','2组 x 8次/侧','30秒']]},
+ {day:'第2天',type:'躯干日',focus:'背部体态',note:'以肩胛控制和背部发力为主，避开所有趴地压肚脐动作。',items:[['猫式伸展','2组 x 8次','30秒'],['墙面Y-T-W','2组 x 8次/形','45秒'],['高位下拉','3组 x 10次','75秒'],['坐姿划船/单臂哑铃划船','3组 x 10次','75秒'],['90/90呼吸','2组 x 5呼吸','30秒']]},
+ {day:'第3天',type:'休息/快走',focus:'恢复',note:'8000步，体态修复10分钟。',items:[['下巴回收','2组 x 8次','30秒'],['墙天使','2组 x 8次','30秒'],['髂腰肌拉伸','2组 x 40秒/侧','30秒']]},
+ {day:'第4天',type:'四肢日',focus:'臀腿容量',note:'如果疲劳明显，保加利亚蹲改台阶上步或减少1组。',items:[['弹力带侧滑步','2组 x 12步/侧','45秒'],['保加利亚分腿蹲','3组 x 8次/侧','90秒'],['臀桥/臀推','4组 x 8-10次','90秒'],['泡沫轴下肢梳理','每区30-60秒','按需']]},
+ {day:'第5天',type:'躯干日',focus:'上肢推拉 + 核心',note:'完成后保留1天完整休息。',items:[['瑜伽砖跪姿俯卧撑','3组 x 8-10次','60秒'],['坐姿划船/单臂哑铃划船','3组 x 10次','75秒'],['面拉','2组 x 12次','45秒'],['Pallof Press 抗旋转','2组 x 10次/侧','45秒']]},
+ {day:'其余',type:'灵活安排',focus:'快走/休息',note:'忙碌周目标是不断线，不是硬凑满训练量。',items:[['90/90呼吸','1-2组 x 5呼吸','可选']]}
+];
+const phases = [
+ {range:'第1-4周',goal:'学动作、建立核心和体态控制',prep:'准备：记录体重均值、腰围、小腹围、侧面站姿照；确认深蹲、髋铰链、臀桥、下拉和呼吸的无痛范围。',adjust:'动作：所有主力动作2-3组，RPE 6；深蹲用杯式，硬拉只到大腿后侧有拉伸的位置；核心以死虫、鸟狗、90/90呼吸为主。',progress:'加量：动作稳定两周后，每个主力动作先加1组，不急着加重量。'},
+ {range:'第5-8周',goal:'增加训练容量',prep:'准备：固定训练日程和器械重量；每周至少2天低强度有氧。',adjust:'动作：深蹲、罗马尼亚硬拉、臀推、下拉、划船进入3-4组；加入Pallof Press和侧支撑。',progress:'加量：同一重量能完成目标次数且动作不变形，下次加1-2kg或增加2次。'},
+ {range:'第9-12周',goal:'臀腿和背部开始塑形',prep:'准备：复查腰围、小腹围、站姿照和训练重量；检查是否有膝/腰/肩不适。',adjust:'动作：臀推和罗马尼亚硬拉作为臀腿主线；高位下拉、划船、面拉作为体态主线；可加入一次低冲击间歇。',progress:'加量：主力动作RPE 7-8，辅助动作保持控制和泵感。'},
+ {range:'第13-16周',goal:'腰腹和体态同步改善',prep:'准备：把每日步数提升到8000-10000；睡眠差或经前疲劳时提前降量。',adjust:'动作：保留二分化，核心不做大量卷腹，继续抗伸展/抗旋转；体态修复每日8-12分钟。',progress:'加量：只在睡眠、月经和恢复稳定时推进重量。'},
+ {range:'第17-20周',goal:'强化运动感线条',prep:'准备：选择一个想强化的重点：臀腿、背部或体态。',adjust:'动作：周五可做全身密度训练，但每个动作保留2-3次余力；避免疲劳状态下硬做高难度腹部动作。',progress:'加量：用更短休息或更多控制停顿提高密度，不牺牲动作标准。'},
+ {range:'第21-24周',goal:'巩固长期模式',prep:'准备：复盘最有效的4-6个动作，形成长期菜单。',adjust:'动作：保留深蹲/硬拉/臀推/划船/下拉/面拉/核心稳定；把不适合自己的动作替换掉。',progress:'加量：进入长期循环，每4周小复盘，每8-12周安排一周降量。'}
+];
+const cycleAdvice = {
+ period:['经期前3天','低强度运动、快走、轻拉伸和呼吸训练。避免大重量、冲刺间歇和跳跃。'],
+ follicular:['卵泡期','状态通常更好，适合推进重量、学习进阶动作或做短间歇。仍然以动作质量优先。'],
+ luteal:['黄体期','训练量可微降，强度不必机械降低。更重视睡眠、补水、电解质和足够碳水。'],
+ pms:['经前疲劳','减少极限冲重量，改技术训练、快走、拉伸和稳定核心。不要用体重波动评价成败。']
+};
+
+function svgBase(content, label='动作教学图') {
+ return `<svg role="img" aria-label="${label}" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#167a68"/></marker>
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#5b3d28" flood-opacity=".14"/></filter>
+ </defs>
+ <rect width="320" height="210" rx="8" fill="#fffaf2"/>
+ <rect x="12" y="12" width="296" height="186" rx="8" fill="#f8f1e8" stroke="#eadbc9"/>
+ ${content}
+ </svg>`;
+}
+function actionSvg(pose) {
+ const primary = '#d84f34', secondary = '#f0a15d', body = '#d8d4cd', outline = '#1d2a28', cue = '#167a68', error = '#9f3e35';
+ const label = (x,y,t,c=cue)=>`<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="${c}" font-family="Microsoft YaHei, sans-serif">${t}</text>`;
+ const pill = (x,y,t,c=cue)=>`<rect x="${x}" y="${y-15}" width="${Math.max(54,t.length*13)}" height="22" rx="11" fill="#fffdf8" stroke="${c}" opacity=".96"/><text x="${x+10}" y="${y}" font-size="12" font-weight="700" fill="${c}" font-family="Microsoft YaHei, sans-serif">${t}</text>`;
+ const arrow = (d)=>`<path d="${d}" stroke="${cue}" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#arrowHead)"/>`;
+ const bad = (d)=>`<path d="${d}" stroke="${error}" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="6 5"/>`;
+ const muscle = (shape,c=primary,o=.92)=>shape.replaceAll('COLOR', c).replaceAll('OPACITY', o);
+ const regions = {
+  squat: {
+   glute:`<ellipse cx="151" cy="102" rx="19" ry="15" fill="COLOR" opacity="OPACITY"/>`,
+   quad:`<path d="M142 116 C154 126 151 151 132 169 C124 151 126 131 137 116 Z" fill="COLOR" opacity="OPACITY"/><path d="M180 114 C195 127 208 145 226 165 C210 166 190 145 174 123 Z" fill="COLOR" opacity="OPACITY"/>`,
+   core:`<ellipse cx="136" cy="80" rx="11" ry="21" fill="COLOR" opacity="OPACITY"/>`
+  },
+  hinge: {
+   glute:`<ellipse cx="158" cy="91" rx="20" ry="15" fill="COLOR" opacity="OPACITY"/>`,
+   ham:`<path d="M164 104 C153 126 137 151 113 176 C105 158 130 122 153 99 Z" fill="COLOR" opacity="OPACITY"/><path d="M181 108 C207 121 231 145 248 170 C229 166 202 139 173 116 Z" fill="COLOR" opacity="OPACITY"/>`,
+   back:`<path d="M118 67 C137 72 163 86 190 119 L179 132 C156 104 133 88 110 78 Z" fill="COLOR" opacity="OPACITY"/>`
+  },
+  thrust: {
+   glute:`<ellipse cx="179" cy="98" rx="28" ry="16" fill="COLOR" opacity="OPACITY"/>`,
+   ham:`<path d="M197 111 C220 126 238 147 251 169 C235 167 214 145 188 117 Z" fill="COLOR" opacity="OPACITY"/>`,
+   core:`<path d="M135 92 C151 86 169 89 183 96 L174 111 C158 106 145 105 131 111 Z" fill="COLOR" opacity="OPACITY"/>`
+  },
+  upper: {
+   lat:`<path d="M139 91 C123 108 124 130 144 145 L157 126 L157 92 Z" fill="COLOR" opacity="OPACITY"/><path d="M181 91 C197 108 196 130 176 145 L163 126 L163 92 Z" fill="COLOR" opacity="OPACITY"/>`,
+   rear:`<ellipse cx="126" cy="92" rx="13" ry="10" fill="COLOR" opacity="OPACITY"/><ellipse cx="194" cy="92" rx="13" ry="10" fill="COLOR" opacity="OPACITY"/>`,
+   chest:`<ellipse cx="146" cy="105" rx="17" ry="13" fill="COLOR" opacity="OPACITY"/><ellipse cx="174" cy="105" rx="17" ry="13" fill="COLOR" opacity="OPACITY"/>`,
+   core:`<ellipse cx="160" cy="129" rx="15" ry="26" fill="COLOR" opacity="OPACITY"/>`
+  },
+  core: {
+   abs:`<ellipse cx="164" cy="120" rx="25" ry="18" fill="COLOR" opacity="OPACITY"/>`,
+   oblique:`<path d="M143 105 C126 115 116 132 114 151 C134 145 148 134 160 119 Z" fill="COLOR" opacity="OPACITY"/><path d="M181 105 C198 115 208 132 210 151 C190 145 176 134 164 119 Z" fill="COLOR" opacity="OPACITY"/>`,
+   glute:`<ellipse cx="182" cy="126" rx="18" ry="13" fill="COLOR" opacity="OPACITY"/>`
+  },
+  posture: {
+   neck:`<ellipse cx="160" cy="78" rx="11" ry="18" fill="COLOR" opacity="OPACITY"/>`,
+   back:`<path d="M137 92 C150 85 170 85 183 92 L178 145 C166 153 153 153 142 145 Z" fill="COLOR" opacity="OPACITY"/>`,
+   shoulder:`<ellipse cx="124" cy="95" rx="13" ry="10" fill="COLOR" opacity="OPACITY"/><ellipse cx="196" cy="95" rx="13" ry="10" fill="COLOR" opacity="OPACITY"/>`,
+   hip:`<ellipse cx="153" cy="126" rx="22" ry="14" fill="COLOR" opacity="OPACITY"/>`
+  }
+ };
+ const configs = {
+  squat:['squat',['glute','quad'],['core'],'膝盖朝脚尖','M204 127 C215 141 225 153 236 164','M121 130 C139 145 142 158 127 173'],
+  hinge:['hinge',['ham','glute'],['back'],'髋向后推','M150 83 C169 75 187 75 205 82','M113 70 C145 80 171 101 195 132'],
+  hipthrust:['thrust',['glute'],['ham','core'],'顶端收臀','M171 124 C175 112 181 102 190 93','M166 108 C179 118 190 124 206 126'],
+  lunge:['squat',['glute','quad'],['core'],'前脚发力','M96 167 C112 159 125 148 133 133','M122 134 C134 149 135 161 124 174'],
+  pulldown:['upper',['lat'],['rear'],'先沉肩','M118 60 C128 81 140 96 151 109','M208 67 C201 55 190 48 177 46'],
+  row:['hinge',['back','lat'],['rear'],'肘向后拉','M263 112 C248 121 231 128 213 131','M114 70 C145 80 171 101 195 132'],
+  facepull:['upper',['rear','back'],['lat'],'拉向眉眼','M75 55 C97 67 119 78 141 88','M199 60 C206 72 211 82 214 94'],
+  ytw:['posture',['back','shoulder'],['neck'],'肩胛下沉','M110 70 C128 84 143 95 156 111','M160 86 C166 100 168 114 166 128'],
+  deadbug:['core',['abs'],['oblique'],'腰背稳定','M206 143 C218 153 229 161 238 167','M157 121 C176 130 190 139 202 153'],
+  birddog:['core',['abs','glute'],['oblique'],'骨盆水平','M174 108 C190 103 204 99 219 96','M156 120 C175 126 193 136 209 150'],
+  pallof:['core',['oblique','abs'],['glute'],'抵抗旋转','M44 104 C78 103 107 103 136 104','M151 88 C170 99 181 115 183 136'],
+  sideplank:['core',['oblique'],['abs'],'身体一条线','M104 120 C145 116 188 115 232 116','M120 126 C150 136 190 136 226 124'],
+  chintuck:['posture',['neck'],['back'],'下巴后收','M190 72 C179 72 167 72 151 72','M148 66 C163 70 176 78 187 90'],
+  wallangel:['posture',['back','shoulder'],['neck'],'肋骨下沉','M122 52 C131 70 143 86 156 103','M153 108 C166 119 177 132 184 148'],
+  hipflexor:['posture',['hip'],['glute'],'骨盆后倾','M151 123 C144 134 135 144 124 154','M143 76 C156 95 163 112 165 130'],
+  catcow:['posture',['back'],['neck'],'呼气拱背','M138 76 C165 57 199 61 230 92','M117 92 C150 112 190 116 224 101'],
+  ytwstretch:['posture',['back','shoulder'],['neck'],'先激活后拉伸','M84 77 C101 89 121 101 143 113','M150 92 C165 102 177 117 185 136'],
+  pushup:['upper',['chest'],['core'],'身体一条线','M124 104 C158 119 191 134 226 149','M132 106 C150 130 167 146 190 158'],
+  scapband:['posture',['shoulder','back'],['neck'],'肩胛控制','M209 124 C228 114 246 105 261 100','M123 79 C154 96 184 113 212 132'],
+  backextension:['hinge',['back'],['glute','ham'],'逐节展开','M132 88 C154 100 178 119 207 142','M129 88 C157 126 194 152 247 170'],
+  hipmobility:['posture',['hip'],['glute'],'髋动腰稳','M151 126 C166 126 181 127 196 130','M143 78 C158 99 164 118 163 138'],
+  lateralwalk:['squat',['glute'],['quad'],'小步侧移','M211 164 C226 164 239 164 252 164','M111 140 C135 153 160 155 185 142'],
+  foamroll:['hinge',['quad','ham'],['glute'],'慢速滚动','M147 169 C168 176 206 176 229 169','M135 99 C164 119 198 132 238 138'],
+  breathing:['core',['abs'],['oblique'],'肋骨下沉','M175 104 C168 101 162 99 156 98','M148 91 C170 103 188 121 208 146']
+ };
+ const cfg = configs[pose] || configs.squat;
+ const [family, primaryKeys, secondaryKeys, cueText, arrowPath, errorPath] = cfg;
+ const regionMap = regions[family];
+ const muscles = secondaryKeys.map(k=>regionMap[k] ? muscle(regionMap[k], secondary, .72) : '').join('') + primaryKeys.map(k=>regionMap[k] ? muscle(regionMap[k], primary, .92) : '').join('');
+ const bodyMap = {
+  squat:`<circle cx="145" cy="46" r="14" fill="${body}" stroke="${outline}" stroke-width="2"/><path d="M145 61 L132 91 L151 103 L179 101 L203 134 L235 171" stroke="${body}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M132 91 L127 133 L99 174" stroke="${body}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M133 82 L96 99 M137 83 L166 99" stroke="${body}" stroke-width="10" stroke-linecap="round"/><path d="M78 180 H114 M222 176 H255" stroke="${outline}" stroke-width="4" stroke-linecap="round"/>`,
+  hinge:`<circle cx="114" cy="49" r="14" fill="${body}" stroke="${outline}" stroke-width="2"/><path d="M118 65 C142 75 170 94 194 128" stroke="${body}" stroke-width="16" stroke-linecap="round"/><path d="M160 90 L129 143 L105 178 M164 91 L221 127 L247 171" stroke="${body}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 180 H78 M245 174 H273" stroke="${outline}" stroke-width="4" stroke-linecap="round"/>`,
+  thrust:`<path d="M68 113 H133 M76 94 H136" stroke="${outline}" stroke-width="10" stroke-linecap="round"/><circle cx="116" cy="94" r="14" fill="${body}" stroke="${outline}" stroke-width="2"/><path d="M130 97 C154 89 184 91 211 108 L229 124" stroke="${body}" stroke-width="18" stroke-linecap="round"/><path d="M181 101 L168 144 M229 124 L251 169" stroke="${body}" stroke-width="15" stroke-linecap="round"/><path d="M145 145 H170 M248 170 H277" stroke="${outline}" stroke-width="4" stroke-linecap="round"/>`,
+  upper:`<circle cx="160" cy="66" r="14" fill="${body}" stroke="${outline}" stroke-width="2"/><path d="M160 82 L160 145" stroke="${body}" stroke-width="18" stroke-linecap="round"/><path d="M160 100 L123 82 L82 55 M160 100 L197 82 L238 55" stroke="${body}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 145 L134 179 M160 145 L186 179" stroke="${body}" stroke-width="13" stroke-linecap="round"/><path d="M64 48 H254" stroke="${outline}" stroke-width="4" stroke-linecap="round" opacity=".45"/>`,
+  core:`<circle cx="120" cy="82" r="13" fill="${body}" stroke="${outline}" stroke-width="2"/><path d="M132 90 C154 102 181 114 215 132" stroke="${body}" stroke-width="17" stroke-linecap="round"/><path d="M161 108 L124 160 M181 118 L227 166 M142 98 L111 76" stroke="${body}" stroke-width="13" stroke-linecap="round"/><path d="M76 176 H252" stroke="${outline}" stroke-width="4" stroke-linecap="round" opacity=".45"/>`,
+  posture:`<circle cx="160" cy="64" r="15" fill="${body}" stroke="${outline}" stroke-width="2"/><path d="M160 81 L160 148" stroke="${body}" stroke-width="18" stroke-linecap="round"/><path d="M160 104 L121 83 M160 104 L199 83" stroke="${body}" stroke-width="12" stroke-linecap="round"/><path d="M160 148 L132 181 M160 148 L188 181" stroke="${body}" stroke-width="13" stroke-linecap="round"/><path d="M112 36 V184 M208 36 V184" stroke="${outline}" stroke-width="3" opacity=".25"/>`
+ };
+ const caption = `${pill(22,34,cueText,cue)}${arrow(arrowPath)}${bad(errorPath)}`;
+ const outlines = `<g fill="none" stroke="${outline}" stroke-width="2" opacity=".55"><circle cx="145" cy="46" r="3"/><circle cx="160" cy="100" r="3"/><circle cx="181" cy="118" r="3"/></g>`;
+ return svgBase(`<g filter="url(#softShadow)">${bodyMap[family]}${muscles}</g>${caption}${outlines}`, '解剖感动作教学图');
+}
+function simpleSvg(kind) {
+ if (kind==='belly') return svgBase(`<circle cx="130" cy="50" r="12"/><path d="M130 64 L132 122 L116 176 M132 122 L164 176"/><path d="M132 92 C176 92 194 124 184 154"/><path d="M96 106 C130 84 162 84 196 106" stroke="#167a68"/><path d="M112 132 L188 120" stroke="#b75f3a"/>${''}<text x="188" y="128" font-size="13" fill="#b75f3a">骨盆/肋骨控制</text><text x="36" y="32" font-size="13" fill="#167a68">脂肪 + 核心 + 姿势</text>`, '小腹前顶成因图');
+ if (kind==='posture') return svgBase(`<circle cx="145" cy="48" r="13"/><path d="M154 58 C184 78 190 116 174 154"/><path d="M168 96 L112 88"/><path d="M176 128 L220 160"/><path d="M118 88 L86 124"/><path d="M104 34 L158 48" stroke="#b75f3a"/><path d="M84 92 C110 122 146 130 184 112" stroke="#167a68"/><text x="28" y="34" font-size="13" fill="#b75f3a">头前伸</text><text x="198" y="104" font-size="13" fill="#167a68">背部力量</text>`, '体态链路图');
+ if (kind==='split') return `<svg role="img" aria-label="二分化结构图" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="210" rx="8" fill="#fffaf2"/><circle cx="95" cy="92" r="54" fill="#e7f0eb" stroke="#167a68"/><circle cx="225" cy="92" r="54" fill="#f1dfca" stroke="#b75f3a"/><text x="70" y="82" font-size="18" font-weight="700" fill="#1d2a28">躯干日</text><text x="62" y="108" font-size="13" fill="#65736f">胸椎/肩胛/背</text><text x="200" y="82" font-size="18" font-weight="700" fill="#1d2a28">四肢日</text><text x="190" y="108" font-size="13" fill="#65736f">臀腿/髋/单侧</text><path d="M146 92 H174" stroke="#1d2a28" stroke-width="4" stroke-linecap="round"/><text x="92" y="170" font-size="14" fill="#65736f">轮流练，避免只跑步或只练腹</text></svg>`;
+ if (kind==='cycle') return `<svg role="img" aria-label="月经周期训练轮盘" viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="8" fill="#fffaf2"/><rect x="12" y="12" width="396" height="216" rx="8" fill="#f8f1e8" stroke="#eadbc9"/><circle cx="125" cy="120" r="70" fill="none" stroke="#d9d0c3" stroke-width="22"/><path d="M125 50 A70 70 0 0 1 195 120" stroke="#167a68" stroke-width="22" fill="none"/><path d="M195 120 A70 70 0 0 1 125 190" stroke="#b75f3a" stroke-width="22" fill="none"/><path d="M125 190 A70 70 0 0 1 55 120" stroke="#9f3e35" stroke-width="22" fill="none"/><path d="M55 120 A70 70 0 0 1 125 50" stroke="#65736f" stroke-width="22" fill="none"/><circle cx="125" cy="120" r="42" fill="#fffaf2" stroke="#eadbc9"/><text x="96" y="114" font-size="14" font-weight="800" fill="#1d2a28">按状态</text><text x="104" y="134" font-size="14" font-weight="800" fill="#1d2a28">调整</text><g font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#41504c"><g transform="translate(228 55)"><circle cx="0" cy="0" r="7" fill="#167a68"/><text x="16" y="4" font-weight="800" fill="#1d2a28">卵泡期推进</text><text x="16" y="24">状态好时加重量或练技术</text></g><g transform="translate(228 102)"><circle cx="0" cy="0" r="7" fill="#b75f3a"/><text x="16" y="4" font-weight="800" fill="#1d2a28">黄体期稳住</text><text x="16" y="24">保质量，重视睡眠补水</text></g><g transform="translate(228 149)"><circle cx="0" cy="0" r="7" fill="#9f3e35"/><text x="16" y="4" font-weight="800" fill="#1d2a28">经前降量</text><text x="16" y="24">减冲刺和极限重量</text></g><g transform="translate(228 196)"><circle cx="0" cy="0" r="7" fill="#65736f"/><text x="16" y="4" font-weight="800" fill="#1d2a28">经期低强度</text><text x="16" y="24">快走、呼吸、轻拉伸</text></g></g></svg>`;
+ if (kind==='plate') return `<svg role="img" aria-label="餐盘法图" viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="240" rx="8" fill="#fffaf2"/><rect x="12" y="12" width="396" height="216" rx="8" fill="#f8f1e8" stroke="#eadbc9"/><circle cx="122" cy="120" r="74" fill="#f8ead8" stroke="#1d2a28" stroke-width="3"/><path d="M122 46 A74 74 0 0 1 122 194 Z" fill="#e7f0eb"/><path d="M122 120 L122 46 A74 74 0 0 0 48 120 Z" fill="#f1dfca"/><path d="M122 120 L48 120 A74 74 0 0 0 122 194 Z" fill="#f7d7c4"/><path d="M122 46 V194 M48 120 H122" stroke="#fffaf2" stroke-width="3"/><circle cx="122" cy="120" r="74" fill="none" stroke="#1d2a28" stroke-width="3"/><g font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#41504c"><g transform="translate(226 70)"><rect width="132" height="28" rx="14" fill="#e7f0eb" stroke="#167a68"/><text x="14" y="19" font-weight="800" fill="#167a68">蔬菜 1/2</text><text x="0" y="48">每餐先保证体积和纤维</text></g><g transform="translate(226 126)"><rect width="132" height="28" rx="14" fill="#f1dfca" stroke="#7a4e22"/><text x="14" y="19" font-weight="800" fill="#7a4e22">蛋白 1/4</text><text x="0" y="48">训练后优先补足蛋白</text></g><g transform="translate(226 182)"><rect width="132" height="28" rx="14" fill="#f7d7c4" stroke="#9f3e35"/><text x="14" y="19" font-weight="800" fill="#9f3e35">主食 1/4</text></g></g><path d="M168 82 C194 74 205 79 222 84 M82 87 C153 66 177 76 222 84 M82 153 C152 175 178 149 222 140" stroke="#65736f" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/></svg>`;
+ return `<svg role="img" aria-label="6个月阶段目标时间线" viewBox="0 0 760 130" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="130" rx="8" fill="#fffaf2"/><path d="M58 66 H704" stroke="#d9d0c3" stroke-width="8" stroke-linecap="round"/><circle cx="70" cy="66" r="18" fill="#e7f0eb" stroke="#1d2a28"/><text x="57" y="72" font-size="14" font-weight="700" fill="#1d2a28">1</text><text x="34" y="106" font-size="12" fill="#65736f">第1-4周</text><circle cx="196" cy="66" r="18" fill="#f1dfca" stroke="#1d2a28"/><text x="183" y="72" font-size="14" font-weight="700" fill="#1d2a28">2</text><text x="160" y="106" font-size="12" fill="#65736f">第5-8周</text><circle cx="322" cy="66" r="18" fill="#e7f0eb" stroke="#1d2a28"/><text x="309" y="72" font-size="14" font-weight="700" fill="#1d2a28">3</text><text x="286" y="106" font-size="12" fill="#65736f">第9-12周</text><circle cx="448" cy="66" r="18" fill="#f1dfca" stroke="#1d2a28"/><text x="435" y="72" font-size="14" font-weight="700" fill="#1d2a28">4</text><text x="412" y="106" font-size="12" fill="#65736f">第13-16周</text><circle cx="574" cy="66" r="18" fill="#e7f0eb" stroke="#1d2a28"/><text x="561" y="72" font-size="14" font-weight="700" fill="#1d2a28">5</text><text x="538" y="106" font-size="12" fill="#65736f">第17-20周</text><circle cx="700" cy="66" r="18" fill="#f1dfca" stroke="#1d2a28"/><text x="687" y="72" font-size="14" font-weight="700" fill="#1d2a28">6</text><text x="664" y="106" font-size="12" fill="#65736f">第21-24周</text></svg>`;
+}
+function pictureOrSvg(key, fallbackKind, alt) {
+ const fallback = simpleSvg(fallbackKind).replaceAll('`','&#96;');
+ const src = explainImages[key];
+ return src ? `<img class="explain-photo zoomable" src="${src}" alt="${alt}" data-zoom-src="${src}" data-zoom-caption="${alt}" loading="lazy" onerror="this.outerHTML=this.nextElementSibling.innerHTML"><template>${fallback}</template>` : fallback;
+}
+function planRows(day) {
+ return day.items.map(item=>`<tr><td><button class="plan-action" type="button" data-action="${item[0]}">${item[0]}</button></td><td>${item[1]}</td><td>${item[2]}</td></tr>`).join('');
+}
+function renderWeek(type='standard') {
+ const rows = type === 'standard' ? standardWeek : busyWeek;
+ document.getElementById('weekGrid').innerHTML = rows.map(d=>`<article class="day-card"><b>${d.day} · ${d.type}</b><h3>${d.focus}</h3><table class="plan-table"><thead><tr><th>动作</th><th>组数/次数</th><th>休息</th></tr></thead><tbody>${planRows(d)}</tbody></table><p class="plan-note">${d.note}</p></article>`).join('');
+}
+function renderPhases() {
+ document.getElementById('phaseList').innerHTML = phases.map((p,i)=>`<details class="phase-card" ${i===0?'open':''}><summary>${p.range} · ${p.goal}</summary><div class="phase-body"><p>${p.prep}</p><p>${p.adjust}</p><p>${p.progress}</p></div></details>`).join('');
+}
+function renderActions() {
+ const q = document.getElementById('search').value.trim().toLowerCase();
+ const cat = document.querySelector('.filter.active').dataset.cat;
+ const filtered = actions.filter(a => (cat==='全部'||a.cat===cat) && (!q || a.name.toLowerCase().includes(q) || a.muscle.toLowerCase().includes(q)));
+ document.getElementById('actionList').innerHTML = filtered.map(a=>{
+  const fallback = actionSvg(a.pose).replaceAll('`','&#96;');
+  const visual = a.image ? `<img class="action-photo zoomable" src="${a.image}" alt="${a.name}动作教学图" data-zoom-src="${a.image}" data-zoom-caption="${a.name}动作教学图" loading="lazy" onerror="this.outerHTML=this.nextElementSibling.innerHTML"><template>${fallback}</template>` : fallback;
+  return `<article class="action-card" data-cat="${a.cat}"><div class="action-top"><h3>${a.name}</h3><span class="tag">${a.cat}</span></div><div class="figure">${visual}</div><div class="meta"><div><b>主要发力：</b>${a.muscle}</div><div><b>动作要点：</b>${a.cue}</div><div><b>常见错误：</b>${a.mistake}</div><div><b>替代动作：</b>${a.alt}</div><div><b>慎用情况：</b>${a.caution}</div></div></article>`;
+ }).join('') || '<p class="alert">没有找到匹配动作。</p>';
+}
+function setCycle(key) {
+ const [title, text] = cycleAdvice[key];
+ document.getElementById('cycleResult').innerHTML = `<h3>${title}</h3><p>${text}</p><p class="kicker">训练前再问自己：昨晚睡得好吗？热身后状态好吗？最近一周压力大吗？</p>`;
+}
+function normalizeName(name) {
+ return name.replace(/\s+/g,'').replace('抗旋转','').replace('训练','');
+}
+function findAction(name) {
+ const normalized = normalizeName(name);
+ return actions.find(a => normalizeName(a.name) === normalized)
+  || actions.find(a => normalizeName(a.name).includes(normalized) || normalized.includes(normalizeName(a.name)))
+  || actions.find(a => normalized.includes(normalizeName(a.name.split('/')[0])) || normalizeName(a.name).includes(normalized.split('/')[0]));
+}
+function openActionDetail(name) {
+ const a = findAction(name);
+ if (!a) return;
+ const fallback = actionSvg(a.pose).replaceAll('`','&#96;');
+ const visual = a.image ? `<img class="action-photo zoomable" src="${a.image}" alt="${a.name}动作教学图" data-zoom-src="${a.image}" data-zoom-caption="${a.name}动作教学图" loading="lazy" onerror="this.outerHTML=this.nextElementSibling.innerHTML"><template>${fallback}</template>` : fallback;
+ document.getElementById('detailCard').innerHTML = `<div class="detail-head"><div><span class="tag">${a.cat}</span><h3>${a.name}</h3></div><button class="detail-close" type="button" aria-label="关闭动作详情">×</button></div><div class="detail-grid"><div class="figure">${visual}</div><div class="detail-list"><div><b>主要发力：</b>${a.muscle}</div><div><b>动作要点：</b>${a.cue}</div><div><b>常见错误：</b>${a.mistake}</div><div><b>替代动作：</b>${a.alt}</div><div><b>慎用情况：</b>${a.caution}</div><div class="alert">按表格组数执行。动作中出现锐痛、麻木或失控，立即降级或停止。</div></div></div>`;
+ const modal = document.getElementById('detailModal');
+ modal.classList.add('open');
+ modal.setAttribute('aria-hidden','false');
+ const closeBtn = modal.querySelector('.detail-close');
+ if (closeBtn) closeBtn.focus();
+}
+function closeActionDetail() {
+ const modal = document.getElementById('detailModal');
+ modal.classList.remove('open');
+ modal.setAttribute('aria-hidden','true');
+}
+document.getElementById('heroDiagram').innerHTML = pictureOrSvg('hero','posture','常见体态与正常体态对比图');
+document.getElementById('bellyDiagram').innerHTML = pictureOrSvg('belly','belly','小腹前顶成因示意图');
+document.getElementById('postureDiagram').innerHTML = pictureOrSvg('posture','posture','常见体态与正常体态对比图');
+document.getElementById('splitDiagram').innerHTML = pictureOrSvg('split','split','二分化训练结构示意图');
+document.getElementById('cycleDiagram').innerHTML = pictureOrSvg('cycle','cycle','周期训练强度示意图');
+document.getElementById('plateDiagram').innerHTML = pictureOrSvg('plate','plate','餐盘法示意图');
+document.getElementById('timelineDiagram').innerHTML = pictureOrSvg('timeline','timeline','六个月训练进阶时间线示意图');
+renderWeek(); renderPhases(); renderActions(); setCycle('period');
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected','false'));
+ btn.setAttribute('aria-selected','true'); renderWeek(btn.dataset.week);
+}));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active'); renderActions();
+}));
+document.getElementById('search').addEventListener('input', renderActions);
+document.querySelectorAll('.cycleBtn').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.cycleBtn').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active'); setCycle(btn.dataset.cycle);
+}));
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+function closeLightbox() {
+ lightbox.classList.remove('open');
+ lightbox.setAttribute('aria-hidden','true');
+ lightboxImg.removeAttribute('src');
+ lightboxCaption.textContent = '';
+}
+document.addEventListener('click', (event) => {
+ const target = event.target;
+ const targetElement = target instanceof Element ? target : target.parentElement;
+ const actionButton = targetElement ? targetElement.closest('.plan-action') : null;
+ if (actionButton) {
+  openActionDetail(actionButton.dataset.action);
+  return;
+ }
+ if (targetElement instanceof HTMLImageElement && targetElement.dataset.zoomSrc) {
+  lightboxImg.src = targetElement.dataset.zoomSrc;
+  lightboxImg.alt = targetElement.alt || '图片放大预览';
+  lightboxCaption.textContent = targetElement.dataset.zoomCaption || targetElement.alt || '';
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden','false');
+ }
+ const detailModal = document.getElementById('detailModal');
+ if (event.target === detailModal || (targetElement && targetElement.closest('.detail-close'))) closeActionDetail();
+ if (event.target === lightbox || (targetElement && targetElement.closest('.lightbox-close'))) closeLightbox();
+});
+document.addEventListener('keydown', (event) => {
+ if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+ if (event.key === 'Escape' && document.getElementById('detailModal').classList.contains('open')) closeActionDetail();
+});
+</script>
+</body>
+</html>
